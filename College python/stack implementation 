@@ -1,0 +1,72 @@
+
+class Stack:
+    def __init__(self):
+        self.stack = []
+
+    # Push an element onto the stack
+    def push(self, value):
+        self.stack.append(value)
+        print(value, "pushed into stack.")
+
+    # Pop the top element
+    def pop(self):
+        if self.is_empty():
+            print("Stack Underflow!")
+        else:
+            print("Popped element:", self.stack.pop())
+
+    # View the top element
+    def peek(self):
+        if self.is_empty():
+            print("Stack is empty!")
+        else:
+            print("Top element:", self.stack[-1])
+
+    # Display stack elements
+    def display(self):
+        if self.is_empty():
+            print("Stack is empty!")
+        else:
+            print("Stack (top to bottom):", self.stack[::-1])
+
+    # Check whether stack is empty
+    def is_empty(self):
+        return len(self.stack) == 0
+
+
+# Main program
+s = Stack()
+
+while True:
+    print("\n--- Stack Menu ---")
+    print("1. Push")
+    print("2. Pop")
+    print("3. Peek")
+    print("4. Display")
+    print("5. Exit")
+
+    try:
+        choice = int(input("Enter your choice: "))
+
+        if choice == 1:
+            value = int(input("Enter value: "))
+            s.push(value)
+
+        elif choice == 2:
+            s.pop()
+
+        elif choice == 3:
+            s.peek()
+
+        elif choice == 4:
+            s.display()
+
+        elif choice == 5:
+            print("Program ended.")
+            break
+
+        else:
+            print("Invalid choice!")
+
+    except ValueError:
+        print("Please enter a valid integer.")
